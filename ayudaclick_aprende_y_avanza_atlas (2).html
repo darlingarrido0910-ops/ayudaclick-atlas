@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AyudaClick - Aprende y Avanza | ATLAS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        @keyframes atlasFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        .atlas-float {
+            animation: atlasFloat 3.2s ease-in-out infinite;
+        }
+        @keyframes atlasPop {
+            0% { transform: scale(0.96); opacity: 0.75; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .atlas-pop {
+            animation: atlasPop 0.22s ease-out;
+        }
+        #traceCanvas {
+            touch-action: none;
+            cursor: crosshair;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+    <!-- =========================================================================
+         1. PANTALLA INICIAL DE BIENVENIDA Y ACCESO (GATE)
+         ========================================================================= -->
+    <div id="atlasWelcomeGate" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto atlas-pop">
+            <div class="p-6 sm:p-10 space-y-8">
+                <!-- Logotipo AyudaClick ABC -->
+                <div class="flex flex-col items-center text-center space-y-2">
+                    <div class="inline-flex flex-col items-center select-none">
+                        <svg viewBox="0 0 260 118" class="w-48 sm:w-56 h-auto" aria-label="Logo ABC Ayuda Click">
+                            <!-- Letra A azul con estrella -->
+                            <g>
+                                <path d="M22 104 L52 24 C55 16 67 16 70 24 L100 104 C103 111 96 116 89 114 L81 94 L41 94 L33 114 C26 116 19 111 22 104 Z M48 74 L74 74 L61 38 Z" fill="#0B63CE" stroke="#0B63CE" stroke-width="5" stroke-linejoin="round"/>
+                                <polygon points="61,48 64,55 71,56 66,61 67,68 61,64 55,68 56,61 51,56 58,55" fill="#FFFFFF"/>
+                            </g>
+                            <!-- Letra B naranja -->
+                            <g>
+                                <path d="M104 20 L132 20 C148 20 158 29 158 42 C158 51 152 58 144 61 C155 64 162 73 162 85 C162 101 149 112 131 112 L104 112 C99 112 96 108 96 103 L96 29 C96 24 99 20 104 20 Z M115 37 L115 54 L130 54 C136 54 140 50 140 45 C140 40 136 37 130 37 Z M115 70 L115 95 L132 95 C139 95 144 90 144 83 C144 75 139 70 132 70 Z" fill="#F5820D" stroke="#F5820D" stroke-width="3" stroke-linejoin="round"/>
+                            </g>
+                            <!-- Letra C verde -->
+                            <g>
+                                <path d="M224 44 C218 37 210 34 201 34 C185 34 174 47 174 66 C174 85 185 98 201 98 C210 98 218 95 224 88 C229 83 237 84 241 90 C244 95 243 102 238 106 C228 114 215 118 200 118 C172 118 153 96 153 66 C153 36 172 14 200 14 C215 14 228 18 238 26 C243 30 244 37 241 42 C237 48 229 49 224 44 Z" fill="#2E9E5B"/>
+                            </g>
+                            <!-- Flecha verde ascendente -->
+                            <path d="M118 76 C146 72 172 56 190 29 L180 23 C176 21 178 15 183 14 L212 9 C217 8 221 12 220 17 L215 46 C214 51 208 53 204 49 L196 42 C175 68 147 82 118 82 Z" fill="#34A853" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+                        </svg>
+                        <div class="text-3xl sm:text-4xl font-black tracking-tight leading-none -mt-1">
+                            <span class="text-[#0B63CE]">AYUDA</span> <span class="text-[#2E9E5B]">CLICK</span>
+                        </div>
+                        <div class="text-xs sm:text-sm font-extrabold tracking-[0.2em] text-slate-700 mt-1">
+                            APRENDE Y AVANZA
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-sm sm:text-base max-w-xl pt-2">
+                        Plataforma interactiva de lectoescritura con el tutor inteligente <strong class="text-slate-900">ATLAS</strong>.
+                    </p>
+                </div>
+
+                <!-- Dos opciones principales de ingreso -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Opción 1: Estudiante -->
+                    <div class="rounded-3xl border-2 border-sky-200 bg-gradient-to-br from-sky-50/80 to-white p-6 flex flex-col justify-between space-y-5 shadow-sm hover:border-sky-400 transition">
+                        <div class="space-y-4">
+                            <div class="w-14 h-14 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-2xl font-black">
+                                🎓
+                            </div>
+                            <div class="space-y-1">
+                                <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-sky-700 bg-sky-100 px-3 py-1 rounded-full">
+                                    Opción 1 · Aprendizaje
+                                </span>
+                                <h3 class="text-2xl font-black text-slate-900 pt-1">Soy estudiante</h3>
+                                <p class="text-slate-600 text-sm sm:text-base">Aprende paso a paso con voz, trazos e imágenes</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5 pt-2">
+                            <button
+                                type="button"
+                                onclick="openGoogleSignInFlow('student')"
+                                class="w-full py-3.5 px-4 rounded-2xl bg-[#0B63CE] hover:bg-blue-700 text-white font-extrabold text-sm sm:text-base shadow-md flex items-center justify-center gap-2.5 transition cursor-pointer"
+                            >
+                                <span>🔐</span>
+                                <span>Continuar con Google (@gmail.com)</span>
+                            </button>
+                            <button
+                                type="button"
+                                onclick="enterGuestMode()"
+                                class="w-full py-3 px-4 rounded-2xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-sm transition cursor-pointer"
+                            >
+                                🚀 Explorar sin sesión
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Opción 2: Maestro -->
+                    <div class="rounded-3xl border-2 border-amber-200 bg-gradient-to-br from-amber-50/70 to-white p-6 flex flex-col justify-between space-y-5 shadow-sm hover:border-amber-400 transition">
+                        <div class="space-y-4">
+                            <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl font-black">
+                                🛡️
+                            </div>
+                            <div class="space-y-1">
+                                <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-amber-800 bg-amber-50 px-3 py-1 rounded-full">
+                                    Opción 2 · Panel EDU-TUTOR
+                                </span>
+                                <h3 class="text-2xl font-black text-slate-900 pt-1">Soy maestro</h3>
+                                <p class="text-slate-600 text-sm sm:text-base">Accede al panel de seguimiento de estudiantes</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5 pt-2">
+                            <button
+                                type="button"
+                                onclick="openTeacherAccessPrompt()"
+                                class="w-full py-3.5 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm sm:text-base shadow-md flex items-center justify-center gap-2.5 transition cursor-pointer"
+                            >
+                                <span>🔑</span>
+                                <span>Ingresar como maestro</span>
+                            </button>
+                            <p class="text-xs text-slate-500 text-center">
+                                Requiere código institucional y cuenta <code class="font-bold text-slate-700">@gmail.com</code>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Caja desplegable para flujo de Google / Código de Maestro -->
+                <div id="gateAuthPanel" class="hidden rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <h4 id="gateAuthTitle" class="text-base font-black text-slate-900">Acceso con Google</h4>
+                        <button type="button" onclick="closeGateAuthPanel()" class="text-xs font-bold text-slate-500 hover:text-slate-800 px-2.5 py-1 rounded-lg bg-white border border-slate-200 cursor-pointer">
+                            Cerrar
+                        </button>
+                    </div>
+
+                    <div id="teacherCodeGroup" class="hidden space-y-1.5">
+                        <label for="teacherAccessCodeInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700">
+                            Código de acceso para maestros
+                        </label>
+                        <input
+                            id="teacherAccessCodeInput"
+                            type="password"
+                            placeholder="Ingresa el código de maestro (ej. DOCENTE2026)"
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400"
+                        />
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label for="gateGoogleEmailInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700">
+                            Correo de Google (@gmail.com)
+                        </label>
+                        <input
+                            id="gateGoogleEmailInput"
+                            type="email"
+                            placeholder="ejemplo@gmail.com"
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-sky-400"
+                        />
+                    </div>
+
+                    <div id="gateAuthFeedback" class="hidden text-xs font-bold rounded-xl p-3"></div>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button
+                            type="button"
+                            onclick="completeGateGoogleSignIn()"
+                            class="px-5 py-2.5 rounded-xl bg-[#0B63CE] hover:bg-blue-700 text-white text-sm font-extrabold transition cursor-pointer"
+                        >
+                            Verificar e ingresar
+                        </button>
+                        <button
+                            type="button"
+                            onclick="enterGuestMode()"
+                            class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold transition cursor-pointer"
+                        >
+                            Continuar en modo invitado
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         2. BARRA SUPERIOR (HEADER)
+         ========================================================================= -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Marca AyudaClick -->
+            <button type="button" onclick="goToHomePage()" class="flex items-center gap-3 text-left group cursor-pointer" title="Volver a la página de inicio">
+                <svg viewBox="0 0 260 118" class="w-16 h-auto shrink-0" aria-hidden="true">
+                    <path d="M22 104 L52 24 C55 16 67 16 70 24 L100 104 C103 111 96 116 89 114 L81 94 L41 94 L33 114 C26 116 19 111 22 104 Z M48 74 L74 74 L61 38 Z" fill="#0B63CE" stroke="#0B63CE" stroke-width="5" stroke-linejoin="round"/>
+                    <polygon points="61,48 64,55 71,56 66,61 67,68 61,64 55,68 56,61 51,56 58,55" fill="#FFFFFF"/>
+                    <path d="M104 20 L132 20 C148 20 158 29 158 42 C158 51 152 58 144 61 C155 64 162 73 162 85 C162 101 149 112 131 112 L104 112 C99 112 96 108 96 103 L96 29 C96 24 99 20 104 20 Z M115 37 L115 54 L130 54 C136 54 140 50 140 45 C140 40 136 37 130 37 Z M115 70 L115 95 L132 95 C139 95 144 90 144 83 C144 75 139 70 132 70 Z" fill="#F5820D" stroke="#F5820D" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M224 44 C218 37 210 34 201 34 C185 34 174 47 174 66 C174 85 185 98 201 98 C210 98 218 95 224 88 C229 83 237 84 241 90 C244 95 243 102 238 106 C228 114 215 118 200 118 C172 118 153 96 153 66 C153 36 172 14 200 14 C215 14 228 18 238 26 C243 30 244 37 241 42 C237 48 229 49 224 44 Z" fill="#2E9E5B"/>
+                    <path d="M118 76 C146 72 172 56 190 29 L180 23 C176 21 178 15 183 14 L212 9 C217 8 221 12 220 17 L215 46 C214 51 208 53 204 49 L196 42 C175 68 147 82 118 82 Z" fill="#34A853" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+                </svg>
+                <div>
+                    <div class="text-lg sm:text-xl font-black tracking-tight leading-none">
+                        <span class="text-[#0B63CE]">AYUDA</span> <span class="text-[#2E9E5B]">CLICK</span>
+                    </div>
+                    <div class="text-[10px] font-extrabold tracking-[0.16em] text-slate-500 mt-0.5">
+                        APRENDE Y AVANZA · ATLAS
+                    </div>
+                </div>
+            </button>
+
+            <!-- Navegación principal -->
+            <nav class="flex items-center gap-2 bg-slate-100 p-1.5 rounded-2xl">
+                <button
+                    id="tabBtnInicio"
+                    type="button"
+                    onclick="goToHomePage()"
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer"
+                    title="Volver a la página de inicio"
+                >
+                    🏠 Inicio
+                </button>
+                <button
+                    id="tabBtnEstudiante"
+                    type="button"
+                    onclick="switchTab('estudiante')"
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-slate-900 shadow-sm transition cursor-pointer"
+                >
+                    🎓 Aprendizaje (6 Niveles)
+                </button>
+                <button
+                    id="tabBtnEspacio"
+                    type="button"
+                    onclick="switchTab('espacio')"
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer"
+                >
+                    ⭐ Mi Progreso
+                </button>
+                <button
+                    id="tabBtnTutor"
+                    type="button"
+                    onclick="switchTab('tutor')"
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer"
+                >
+                    🛡️ Panel EDU-TUTOR
+                </button>
+            </nav>
+
+            <!-- Estado de usuario y control de voz -->
+            <div class="flex items-center gap-2">
+                <span id="headerUserBadge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 text-sky-800 border border-sky-200 text-xs font-extrabold">
+                    👤 Invitado
+                </span>
+                <button
+                    id="btnToggleVoice"
+                    type="button"
+                    onclick="toggleAtlasVoice()"
+                    class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition cursor-pointer"
+                >
+                    🔊 Voz: Activa
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================================
+         3. CONTENIDO PRINCIPAL
+         ========================================================================= -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 pb-28 space-y-6">
+
+        <!-- Tarjeta superior de Progreso y Controles rápidos de ATLAS -->
+        <section class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-sky-700">Tu Camino de Aprendizaje</span>
+                    <h2 class="text-2xl font-black text-slate-900 mt-0.5">Progreso Global y Copiloto ATLAS</h2>
+                    <p class="text-sm text-slate-600 mt-1">Escucha cada sonido, traza las letras, forma palabras y practica tu lectura en 6 niveles paso a paso.</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button
+                        type="button"
+                        onclick="repeatCurrentActivityInstructions()"
+                        class="px-4 py-2.5 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs sm:text-sm font-extrabold transition cursor-pointer"
+                    >
+                        🔁 Escuchar instrucciones
+                    </button>
+                    <button
+                        type="button"
+                        onclick="testJarvisVoice()"
+                        class="px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer"
+                    >
+                        ✨ Escuchar saludo de ATLAS
+                    </button>
+                    <button
+                        id="btnLiveConversation"
+                        type="button"
+                        onclick="toggleAtlasLiveConversation()"
+                        class="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer"
+                    >
+                        🎙️ Modo Conversación
+                    </button>
+                </div>
+            </div>
+
+            <!-- Indicadores visuales de progreso -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="p-4 rounded-2xl bg-sky-50 border border-sky-100">
+                    <div class="text-xs font-bold text-sky-700">Nivel Actual</div>
+                    <div id="statCurrentLevel" class="text-2xl font-black text-slate-900 mt-1">Nivel 1</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100">
+                    <div class="text-xs font-bold text-emerald-700">Progreso General</div>
+                    <div id="statGlobalProgress" class="text-2xl font-black text-slate-900 mt-1">0%</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50 border border-amber-100">
+                    <div class="text-xs font-bold text-amber-800">Actividades Completadas</div>
+                    <div id="statCompletedCount" class="text-2xl font-black text-slate-900 mt-1">0 / 24</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-purple-50 border border-purple-100">
+                    <div class="text-xs font-bold text-purple-700">Aciertos en Retos</div>
+                    <div id="statQuizAccuracy" class="text-2xl font-black text-slate-900 mt-1">0%</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISTA 1: ESTUDIANTE (6 NIVELES Y ACTIVIDADES INTERACTIVAS) -->
+        <div id="viewEstudiante" class="space-y-6">
+            <!-- Selector visual de los 6 niveles -->
+            <section class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-black uppercase tracking-wider text-slate-700">Selecciona tu Nivel</h3>
+                    <span class="text-xs font-semibold text-slate-500">Toca una tarjeta para practicar</span>
+                </div>
+                <div id="levelsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+            </section>
+
+            <!-- Área interactiva del Nivel Activo -->
+            <section id="activeLevelContainer" class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-sm"></section>
+        </div>
+
+        <!-- VISTA 2: MI PROGRESO / ESPACIO DEL ESTUDIANTE -->
+        <div id="viewEspacio" class="hidden space-y-6">
+            <section class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-xl font-black text-slate-900">Mi Espacio de Aprendizaje</h3>
+                        <p class="text-sm text-slate-600">Resumen de tus avances, pronunciación y logros en AyudaClick.</p>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="syncStudentProgressToCloud()"
+                        class="px-4 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold transition cursor-pointer"
+                    >
+                        ☁️ Guardar progreso
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                        <h3 class="text-sm font-black text-slate-900">Historial Reciente</h3>
+                        <ul id="studentHistoryList" class="text-xs text-slate-600 space-y-1 max-h-40 overflow-y-auto">
+                            <li>Todavía no has completado actividades en esta sesión.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-sm font-black text-slate-900">Matriz de Niveles</h3>
+                            <p class="text-xs text-slate-500">Estado de cada etapa pedagógica</p>
+                        </div>
+                        <div id="studentLevelsSummary" class="space-y-2 pt-2"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- VISTA 3: PANEL EDU-TUTOR (MAESTROS) -->
+        <div id="viewTutor" class="hidden space-y-6">
+            <section class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Panel Docente</span>
+                        <h3 class="text-xl font-black text-slate-900">Seguimiento EDU-TUTOR</h3>
+                        <p class="text-sm text-slate-600">Monitoreo de avances, áreas de refuerzo y desempeño por estudiante.</p>
+                    </div>
+                    <span id="tutorRoleStatus" class="px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-extrabold">
+                        Vista de demostración
+                    </span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-200 text-xs font-extrabold uppercase text-slate-500">
+                                <th class="py-3 px-3">Estudiante</th>
+                                <th class="py-3 px-3">Nivel Actual</th>
+                                <th class="py-3 px-3">Progreso</th>
+                                <th class="py-3 px-3">Precisión</th>
+                                <th class="py-3 px-3">Recomendación ATLAS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tutorStudentsTable" class="divide-y divide-slate-100 text-sm"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- =========================================================================
+         4. BURBUJA FLOTANTE DE VOZ DE ATLAS (SIEMPRE VISIBLE Y CONTROLABLE)
+         ========================================================================= -->
+    <div id="atlasKeyPanel" class="hidden fixed inset-0 z-[60] bg-slate-900/70 flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-6 space-y-4">
+            <h3 class="text-lg font-black text-slate-900">Conectar la voz Charon</h3>
+            <p class="text-sm text-slate-600">Pega tu clave de Gemini (de aistudio.google.com/apikey). Se guarda solo en este navegador y no se publica con la página.</p>
+            <input id="atlasKeyInput" type="password" autocomplete="off" placeholder="AIza..." class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <div class="flex gap-2 justify-end">
+                <button type="button" onclick="closeAtlasKeyPanel()" class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-extrabold cursor-pointer">Cancelar</button>
+                <button type="button" onclick="saveAtlasKey()" class="px-4 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-extrabold cursor-pointer">Guardar y probar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="atlasSpeechBanner" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-[26rem] z-40 bg-slate-950 text-white rounded-3xl p-4 shadow-2xl border border-slate-800 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-xl shrink-0 atlas-float">
+                🤖
+            </div>
+            <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-black tracking-wider text-sky-400">ATLAS</span>
+                    <span id="atlasSpeechTag" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-slate-800 text-slate-200">
+                        LISTO
+                    </span>
+                </div>
+                <p id="atlasSpeechText" class="text-xs sm:text-sm font-semibold text-white leading-snug mt-1">
+                    Hola, soy ATLAS. Toca cualquier tarjeta para escuchar y aprender juntos.
+                </p>
+                <p id="atlasSpeechMeta" class="text-[10px] text-sky-300/80 mt-0.5 truncate">
+                    Voz masculina · Español latinoamericano
+                </p>
+            </div>
+        </div>
+
+        <button
+            type="button"
+            onclick="stopAtlasSpeech()"
+            class="px-3.5 py-2 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shrink-0 transition cursor-pointer"
+        >
+            Detener
+        </button>
+    </div>
+
+    <!-- =========================================================================
+         5. LÓGICA DE LA APLICACIÓN (CURRÍCULO, VOZ, CANVAS, MICRÓFONO Y ROLES)
+         ========================================================================= -->
+    <script>
+        window.ATLAS_FIREBASE_PROJECT_ID = 'PON-AQUI-TU-ID-DE-PROYECTO';
+        window.ATLAS_GEMINI_API_KEY = 'AQ.Ab8RN6K4itlANhj_ZTSck3POURhX2isWL4OWepKvJw6Riq8W8w';
+        window.ATLAS_FIREBASE_FUNCTIONS_REGION = 'us-central1';
+    </script>
+    <script>
+        const ATLAS_VOICE_NAME = 'Charon';
+        const ATLAS_VOICE_PROFILE = 'Voz masculina adulta, profunda, de timbre medio-grave, serena y precisa, en español latinoamericano neutro (es-419), ágil y clara, sin acento de España. Estilo asistente tecnológico sofisticado como JARVIS.';
+        const AUTHORIZED_TEACHER_CODE = 'DOCENTE2026';
+
+        const MODULES_LIST = [
+            { id: 'aprender', label: '1. Escuchar y Ver', icon: '👀' },
+            { id: 'practicar', label: '2. Trazar y Hablar', icon: '✍️' },
+            { id: 'evaluar', label: '3. Reto Visual', icon: '🎯' },
+            { id: 'desbloquear', label: '4. Siguiente Paso', icon: '🏆' }
+        ];
+
+        const CURRICULUM = [
+            {
+                level: 1,
+                title: 'Vocales y Sonidos',
+                skill: 'Reconocimiento de vocales',
+                icon: '🔤',
+                color: 'sky',
+                summary: 'Identifica las cinco vocales por su sonido, forma e imagen.',
+                items: ['A', 'E', 'I', 'O', 'U'],
+                itemVisuals: {
+                    'A': { icon: '🌳', tag: 'Árbol' },
+                    'E': { icon: '🐘', tag: 'Elefante' },
+                    'I': { icon: '🏝️', tag: 'Isla' },
+                    'O': { icon: '🐻', tag: 'Oso' },
+                    'U': { icon: '🍇', tag: 'Uvas' }
+                },
+                itemSentences: {
+                    'A': { expectedSentence: 'A de amigo y árbol.', sentenceWords: ['A', 'de', 'amigo', 'y', 'árbol.'] },
+                    'E': { expectedSentence: 'E de elefante elegante.', sentenceWords: ['E', 'de', 'elefante', 'elegante.'] },
+                    'I': { expectedSentence: 'I de isla iluminada.', sentenceWords: ['I', 'de', 'isla', 'iluminada.'] },
+                    'O': { expectedSentence: 'O de oso en el monte.', sentenceWords: ['O', 'de', 'oso', 'en', 'el', 'monte.'] },
+                    'U': { expectedSentence: 'U de uvas dulces.', sentenceWords: ['U', 'de', 'uvas', 'dulces.'] }
+                },
+                visualPrompt: 'Escucha el sonido de cada vocal y relaciónalo con su letra e imagen.',
+                sentenceWords: ['A', 'de', 'amigo', 'y', 'árbol.'],
+                expectedSentence: 'A de amigo y árbol.',
+                quizQuestion: '¿Qué letra suena al inicio de la palabra "oso"?',
+                quizOptions: ['A', 'O', 'U'],
+                quizAnswer: 'O'
+            },
+            {
+                level: 2,
+                title: 'Sílabas Directas',
+                skill: 'Unión de consonante y vocal',
+                icon: '🧩',
+                color: 'emerald',
+                summary: 'Combina sonidos para leer y pronunciar sílabas claras.',
+                items: ['MA', 'ME', 'MI', 'MO', 'MU'],
+                itemVisuals: {
+                    'MA': { icon: '🦋', tag: 'Mariposa' },
+                    'ME': { icon: '🪑', tag: 'Mesa' },
+                    'MI': { icon: '🍯', tag: 'Miel' },
+                    'MO': { icon: '🐒', tag: 'Mono' },
+                    'MU': { icon: '🎶', tag: 'Música' }
+                },
+                itemSentences: {
+                    'MA': { expectedSentence: 'La mariposa vuela en la mañana.', sentenceWords: ['La', 'mariposa', 'vuela', 'en', 'la', 'mañana.'] },
+                    'ME': { expectedSentence: 'El libro está sobre la mesa.', sentenceWords: ['El', 'libro', 'está', 'sobre', 'la', 'mesa.'] },
+                    'MI': { expectedSentence: 'La miel es dulce y rica.', sentenceWords: ['La', 'miel', 'es', 'dulce', 'y', 'rica.'] },
+                    'MO': { expectedSentence: 'El mono salta entre ramas.', sentenceWords: ['El', 'mono', 'salta', 'entre', 'ramas.'] },
+                    'MU': { expectedSentence: 'Escuchamos música alegre hoy.', sentenceWords: ['Escuchamos', 'música', 'alegre', 'hoy.'] }
+                },
+                visualPrompt: 'Escucha cada sílaba con atención y repítela en voz alta.',
+                sentenceWords: ['Mi', 'mamá', 'me', 'mima.'],
+                expectedSentence: 'Mi mamá me mima.',
+                quizQuestion: '¿Cuál sílaba forma el inicio de "mariposa"?',
+                quizOptions: ['MA', 'MO', 'MU'],
+                quizAnswer: 'MA'
+            },
+            {
+                level: 3,
+                title: 'Palabras Cotidianas',
+                skill: 'Lectura de palabras completas',
+                icon: '🏡',
+                color: 'amber',
+                summary: 'Lee, escribe y pronuncia palabras de uso diario.',
+                items: ['SOL', 'LUNA', 'AGUA', 'CASA', 'MESA'],
+                itemVisuals: {
+                    'SOL': { icon: '☀️', tag: 'Día' },
+                    'LUNA': { icon: '🌙', tag: 'Noche' },
+                    'AGUA': { icon: '💧', tag: 'Vida' },
+                    'CASA': { icon: '🏠', tag: 'Hogar' },
+                    'MESA': { icon: '🪑', tag: 'Compartir' }
+                },
+                itemSentences: {
+                    'SOL': { expectedSentence: 'El sol brilla en el cielo.', sentenceWords: ['El', 'sol', 'brilla', 'en', 'el', 'cielo.'] },
+                    'LUNA': { expectedSentence: 'La luna sale por la noche.', sentenceWords: ['La', 'luna', 'sale', 'por', 'la', 'noche.'] },
+                    'AGUA': { expectedSentence: 'Tomamos agua fresca cada día.', sentenceWords: ['Tomamos', 'agua', 'fresca', 'cada', 'día.'] },
+                    'CASA': { expectedSentence: 'Nuestra casa es un buen hogar.', sentenceWords: ['Nuestra', 'casa', 'es', 'un', 'buen', 'hogar.'] },
+                    'MESA': { expectedSentence: 'Comemos juntos en la mesa.', sentenceWords: ['Comemos', 'juntos', 'en', 'la', 'mesa.'] }
+                },
+                visualPrompt: 'Toca cada palabra para escucharla, observar su imagen y practicar su escritura.',
+                sentenceWords: ['El', 'sol', 'ilumina', 'la', 'casa.'],
+                expectedSentence: 'El sol ilumina la casa.',
+                quizQuestion: '¿Qué palabra nombra lo que brilla de día en el cielo?',
+                quizOptions: ['LUNA', 'MESA', 'SOL'],
+                quizAnswer: 'SOL'
+            },
+            {
+                level: 4,
+                title: 'Oraciones Simples',
+                skill: 'Construcción de ideas',
+                icon: '📝',
+                color: 'indigo',
+                summary: 'Ordena palabras con sentido completo y léelas con fluidez.',
+                items: ['Sujeto', 'Acción', 'Objeto', 'Lugar', 'Detalle'],
+                itemVisuals: {
+                    'Sujeto': { icon: '🧒', tag: 'Quién' },
+                    'Acción': { icon: '📖', tag: 'Qué hace' },
+                    'Objeto': { icon: '📚', tag: 'Libro' },
+                    'Lugar': { icon: '🏡', tag: 'Dónde' },
+                    'Detalle': { icon: '✨', tag: 'Cómo' }
+                },
+                itemSentences: {
+                    'Sujeto': { expectedSentence: 'El niño lee un cuento.', sentenceWords: ['El', 'niño', 'lee', 'un', 'cuento.'] },
+                    'Acción': { expectedSentence: 'Mateo escribe con cuidado.', sentenceWords: ['Mateo', 'escribe', 'con', 'cuidado.'] },
+                    'Objeto': { expectedSentence: 'Ella abre su cuaderno nuevo.', sentenceWords: ['Ella', 'abre', 'su', 'cuaderno', 'nuevo.'] },
+                    'Lugar': { expectedSentence: 'Leemos tranquilos en la sala.', sentenceWords: ['Leemos', 'tranquilos', 'en', 'la', 'sala.'] },
+                    'Detalle': { expectedSentence: 'El niño lee un libro.', sentenceWords: ['El', 'niño', 'lee', 'un', 'libro.'] }
+                },
+                visualPrompt: 'Ordena las palabras para formar una oración clara y léela en voz alta.',
+                sentenceWords: ['El', 'niño', 'lee', 'un', 'libro.'],
+                expectedSentence: 'El niño lee un libro.',
+                quizQuestion: '¿Cuál opción forma una oración completa?',
+                quizOptions: ['Libro el lee', 'El niño lee un libro.', 'Niño un'],
+                quizAnswer: 'El niño lee un libro.'
+            },
+            {
+                level: 5,
+                title: 'Comprensión Lectora',
+                skill: 'Entender lo que leemos',
+                icon: '📖',
+                color: 'purple',
+                summary: 'Identifica personajes, acciones y lugares en lecturas breves.',
+                items: ['Quién', 'Qué hace', 'Dónde', 'Escenario', 'Secuencia'],
+                itemVisuals: {
+                    'Quién': { icon: '👧', tag: 'Sofía' },
+                    'Qué hace': { icon: '🚿', tag: 'Riega' },
+                    'Dónde': { icon: '🪴', tag: 'Plantas' },
+                    'Escenario': { icon: '🌿', tag: 'Patio' },
+                    'Secuencia': { icon: '🔢', tag: 'Orden' }
+                },
+                itemSentences: {
+                    'Quién': { expectedSentence: 'Sofía riega las plantas hoy.', sentenceWords: ['Sofía', 'riega', 'las', 'plantas', 'hoy.'] },
+                    'Qué hace': { expectedSentence: 'Sofía riega las plantas en el patio.', sentenceWords: ['Sofía', 'riega', 'las', 'plantas', 'en', 'el', 'patio.'] },
+                    'Dónde': { expectedSentence: 'Las plantas crecen en el patio.', sentenceWords: ['Las', 'plantas', 'crecen', 'en', 'el', 'patio.'] },
+                    'Escenario': { expectedSentence: 'El patio está verde y fresco.', sentenceWords: ['El', 'patio', 'está', 'verde', 'y', 'fresco.'] },
+                    'Secuencia': { expectedSentence: 'Primero riega y luego ordena.', sentenceWords: ['Primero', 'riega', 'y', 'luego', 'ordena.'] }
+                },
+                visualPrompt: 'Lee la frase con calma y responde la pregunta de comprensión.',
+                sentenceWords: ['Sofía', 'riega', 'las', 'plantas', 'en', 'el', 'patio.'],
+                expectedSentence: 'Sofía riega las plantas en el patio.',
+                quizQuestion: 'Si Sofía riega las plantas en el patio, ¿dónde está?',
+                quizOptions: ['En la escuela', 'En el patio', 'En el mercado'],
+                quizAnswer: 'En el patio'
+            },
+            {
+                level: 6,
+                title: 'Expresión y Autonomía',
+                skill: 'Escritura y lectura segura',
+                icon: '🎓',
+                color: 'rose',
+                summary: 'Comunica tus ideas con claridad y revisa lo que escribes.',
+                items: ['Idea', 'Orden', 'Claridad', 'Explicar', 'Revisar'],
+                itemVisuals: {
+                    'Idea': { icon: '💡', tag: 'Pensar' },
+                    'Orden': { icon: '🧭', tag: 'Secuencia' },
+                    'Claridad': { icon: '🌟', tag: 'Mensaje' },
+                    'Explicar': { icon: '🗣️', tag: 'Mostrar' },
+                    'Revisar': { icon: '🔍', tag: 'Pulir' }
+                },
+                itemSentences: {
+                    'Idea': { expectedSentence: 'Tengo una idea clara para escribir.', sentenceWords: ['Tengo', 'una', 'idea', 'clara', 'para', 'escribir.'] },
+                    'Orden': { expectedSentence: 'Ordeno mis ideas paso a paso.', sentenceWords: ['Ordeno', 'mis', 'ideas', 'paso', 'a', 'paso.'] },
+                    'Claridad': { expectedSentence: 'Hoy aprendí a leer con ATLAS.', sentenceWords: ['Hoy', 'aprendí', 'a', 'leer', 'con', 'ATLAS.'] },
+                    'Explicar': { expectedSentence: 'Explico lo que leí con calma.', sentenceWords: ['Explico', 'lo', 'que', 'leí', 'con', 'calma.'] },
+                    'Revisar': { expectedSentence: 'Reviso mi texto antes de terminar.', sentenceWords: ['Reviso', 'mi', 'texto', 'antes', 'de', 'terminar.'] }
+                },
+                visualPrompt: 'Forma una oración completa, revisa su sentido y pronúnciala con claridad.',
+                sentenceWords: ['Hoy', 'aprendí', 'a', 'leer', 'con', 'ATLAS.'],
+                expectedSentence: 'Hoy aprendí a leer con ATLAS.',
+                quizQuestion: '¿Qué ayuda a mejorar al revisar un texto propio?',
+                quizOptions: ['Borrar todo sin leer', 'Leer en voz alta y corregir', 'Escribir sin espacios'],
+                quizAnswer: 'Leer en voz alta y corregir'
+            }
+        ];
+
+        const appState = {
+            currentTab: 'estudiante',
+            selectedLevel: 1,
+            selectedModule: 'aprender',
+            selectedItemIndex: 0,
+            completedModules: [],
+            quizResults: {},
+            history: [],
+            hintStep: 0,
+            assembledWords: [],
+            sentenceWordOrder: [],
+            sentenceFeedbackMsg: '',
+            sentenceFeedbackCorrect: null,
+            quizFeedbackMsg: '',
+            quizFeedbackCorrect: null,
+            lastSpokenCapture: '',
+            lastPronunciationFeedback: 'Pulsa el botón del micrófono y pronuncia en voz alta.',
+            voiceEnabled: true,
+            liveConversationActive: false,
+            micLocked: false,
+            micPermissionRequestInProgress: false,
+            lastVisibilityChangeAt: 0,
+            recognitionInstance: null,
+            currentUserProfile: null,
+            roleInfo: { role: 'guest', isAuthorizedTeacher: false },
+            pendingGateRole: 'student'
+        };
+
+        function getLevelObj(levelNum = appState.selectedLevel) {
+            return CURRICULUM.find((l) => l.level === Number(levelNum)) || CURRICULUM[0];
+        }
+
+        function getActiveItem(lvl = getLevelObj()) {
+            const idx = Math.max(0, Math.min(appState.selectedItemIndex, lvl.items.length - 1));
+            return lvl.items[idx];
+        }
+
+        function getSentenceChallengeForItem(lvl = getLevelObj(), activeItem = getActiveItem(lvl)) {
+            const custom = lvl && lvl.itemSentences && lvl.itemSentences[activeItem];
+            if (custom && Array.isArray(custom.sentenceWords) && custom.expectedSentence) {
+                return {
+                    expectedSentence: custom.expectedSentence,
+                    sentenceWords: [...custom.sentenceWords]
+                };
+            }
+            return {
+                expectedSentence: lvl.expectedSentence,
+                sentenceWords: [...lvl.sentenceWords]
+            };
+        }
+
+        function buildScrambledSentenceOrder(words) {
+            const list = Array.isArray(words) ? [...words] : [];
+            if (list.length <= 1) return list;
+            const candidate = [...list];
+            for (let i = candidate.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = candidate[i];
+                candidate[i] = candidate[j];
+                candidate[j] = tmp;
+            }
+            if (candidate.every((w, idx) => w === list[idx])) {
+                return [...list.slice(1), list[0]];
+            }
+            return candidate;
+        }
+
+        function ensureSentenceOrderForLevel(lvl, activeItem = getActiveItem(lvl)) {
+            const challenge = getSentenceChallengeForItem(lvl, activeItem);
+            const targetLen = challenge.sentenceWords.length;
+            if (!Array.isArray(appState.sentenceWordOrder) || appState.sentenceWordOrder.length !== targetLen) {
+                appState.sentenceWordOrder = buildScrambledSentenceOrder(challenge.sentenceWords);
+            }
+            return appState.sentenceWordOrder;
+        }
+
+        function recordHistory(entry) {
+            appState.history.unshift(entry);
+            if (appState.history.length > 20) appState.history.pop();
+        }
+
+        let currentAudioElement = null;
+        let currentTtsAbortController = null;
+        let preferredTtsEndpointUrl = '';
+        let speechGenerationToken = 0;
+        const ttsAudioCache = new Map();
+        const ttsInflightRequests = new Map();
+        const TTS_SESSION_CACHE_PREFIX = 'atlas_tts_v1_';
+
+        function toggleAtlasVoice() {
+            appState.voiceEnabled = !appState.voiceEnabled;
+            const btn = document.getElementById('btnToggleVoice');
+            if (btn) {
+                btn.textContent = appState.voiceEnabled ? '🔊 Voz: Activa' : '🔇 Voz: Silenciada';
+            }
+            if (!appState.voiceEnabled) {
+                stopAtlasSpeech();
+                showSpeechBanner('Voz de ATLAS silenciada.', 'SILENCIO', false, 'Pulsa "Voz: Silenciada" para reactivar');
+            } else {
+                speak('Voz de ATLAS activada.', 'VOZ', true);
+            }
+        }
+
+        function resolveAtlasTtsEndpoint() {
+            const explicitProxy = typeof window.ATLAS_TTS_PROXY_URL === 'string' ? window.ATLAS_TTS_PROXY_URL.trim() : '';
+            if (explicitProxy) {
+                try { return new URL(explicitProxy, window.location.origin).toString(); } catch (e) { return ''; }
+            }
+            const projectId =
+                (typeof window.ATLAS_FIREBASE_PROJECT_ID === 'string' && window.ATLAS_FIREBASE_PROJECT_ID.trim()) ||
+                (window.firebaseConfig && typeof window.firebaseConfig.projectId === 'string' && window.firebaseConfig.projectId.trim()) ||
+                '';
+            const region =
+                (typeof window.ATLAS_FIREBASE_FUNCTIONS_REGION === 'string' && window.ATLAS_FIREBASE_FUNCTIONS_REGION.trim()) ||
+                'us-central1';
+            return projectId ? `https://${region}-${projectId}.cloudfunctions.net/atlasGeminiTts` : '';
+        }
+
+        function showSpeechBanner(text, tag = 'ATLAS', isError = false, meta = '') {
+            const banner = document.getElementById('atlasSpeechBanner');
+            const textEl = document.getElementById('atlasSpeechText');
+            const tagEl = document.getElementById('atlasSpeechTag');
+            const metaEl = document.getElementById('atlasSpeechMeta');
+
+            if (banner) banner.classList.remove('hidden');
+            if (textEl) textEl.textContent = text;
+            if (tagEl) {
+                tagEl.textContent = tag;
+                tagEl.className = isError
+                    ? 'text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-rose-700 text-white'
+                    : 'text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-sky-900 text-sky-200';
+            }
+            if (metaEl) {
+                metaEl.textContent = meta || 'Voz masculina · Charon · es-419 (rápida)';
+            }
+        }
+
+        function stopAtlasSpeech() {
+            speechGenerationToken += 1;
+            if (currentTtsAbortController) {
+                try { currentTtsAbortController.abort(); } catch (e) {}
+                currentTtsAbortController = null;
+            }
+            if (currentAudioElement) {
+                try {
+                    currentAudioElement.pause();
+                    currentAudioElement.currentTime = 0;
+                } catch (e) {}
+                currentAudioElement = null;
+            }
+        }
+
+        function pcm16Base64ToWavDataUrl(base64Pcm, sampleRate = 24000) {
+            const binaryString = atob(base64Pcm);
+            const pcmByteLength = binaryString.length;
+            const wavHeaderLength = 44;
+            const buffer = new ArrayBuffer(wavHeaderLength + pcmByteLength);
+            const view = new DataView(buffer);
+
+            const writeString = (offset, str) => {
+                for (let i = 0; i < str.length; i++) {
+                    view.setUint8(offset + i, str.charCodeAt(i));
+                }
+            };
+
+            writeString(0, 'RIFF');
+            view.setUint32(4, 36 + pcmByteLength, true);
+            writeString(8, 'WAVE');
+            writeString(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, 1, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true);
+            view.setUint16(34, 16, true);
+            writeString(36, 'data');
+            view.setUint32(40, pcmByteLength, true);
+
+            const outputBytes = new Uint8Array(buffer, wavHeaderLength);
+            for (let i = 0; i < pcmByteLength; i++) {
+                outputBytes[i] = binaryString.charCodeAt(i);
+            }
+
+            let wavBinary = '';
+            const fullBytes = new Uint8Array(buffer);
+            const chunkSize = 0x8000;
+            for (let i = 0; i < fullBytes.length; i += chunkSize) {
+                wavBinary += String.fromCharCode.apply(null, fullBytes.subarray(i, i + chunkSize));
+            }
+
+            return `data:audio/wav;base64,${btoa(wavBinary)}`;
+        }
+
+        function getAtlasGeminiKey() {
+            if (typeof window.ATLAS_GEMINI_API_KEY === 'string' && window.ATLAS_GEMINI_API_KEY.trim()) {
+                return window.ATLAS_GEMINI_API_KEY.trim();
+            }
+            try { return (localStorage.getItem('atlas_gemini_key') || '').trim(); } catch (e) { return ''; }
+        }
+
+        function openAtlasKeyPanel() {
+            const panel = document.getElementById('atlasKeyPanel');
+            if (panel) panel.classList.remove('hidden');
+            const input = document.getElementById('atlasKeyInput');
+            if (input) { input.value = ''; setTimeout(() => input.focus(), 50); }
+        }
+
+        function closeAtlasKeyPanel() {
+            const panel = document.getElementById('atlasKeyPanel');
+            if (panel) panel.classList.add('hidden');
+        }
+
+        function saveAtlasKey() {
+            const input = document.getElementById('atlasKeyInput');
+            const key = input ? input.value.trim() : '';
+            if (!key) return;
+            try { localStorage.setItem('atlas_gemini_key', key); } catch (e) {}
+            closeAtlasKeyPanel();
+            testJarvisVoice();
+        }
+
+        function buildAtlasTtsPrompt(text) {
+            return `Lee en voz alta con claridad y ritmo ágil en español latinoamericano (es-419), voz masculina adulta serena y precisa (${ATLAS_VOICE_PROFILE}). Solo lee este texto:\n${text}`;
+        }
+
+        function getTtsCacheKey(text) {
+            return `${ATLAS_VOICE_NAME}|${text}`;
+        }
+
+        function readCachedAudioSrc(text) {
+            const key = getTtsCacheKey(text);
+            if (ttsAudioCache.has(key)) return ttsAudioCache.get(key);
+            try {
+                const stored = sessionStorage.getItem(TTS_SESSION_CACHE_PREFIX + key);
+                if (stored) {
+                    ttsAudioCache.set(key, stored);
+                    return stored;
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function writeCachedAudioSrc(text, audioSrc) {
+            const key = getTtsCacheKey(text);
+            ttsAudioCache.set(key, audioSrc);
+            try {
+                if (audioSrc.length < 450000) {
+                    sessionStorage.setItem(TTS_SESSION_CACHE_PREFIX + key, audioSrc);
+                }
+            } catch (e) {}
+        }
+
+        async function fetchDirectTts(key, text, signal) {
+            const MODEL = 'gemini-2.5-flash-preview-tts';
+            const gemini = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
+            const vertex = `https://aiplatform.googleapis.com/v1/publishers/google/models/${MODEL}:generateContent`;
+
+            let orderedUrls = key.startsWith('AQ.') ? [vertex, gemini] : [gemini, vertex];
+            if (preferredTtsEndpointUrl) {
+                orderedUrls = [
+                    preferredTtsEndpointUrl,
+                    ...orderedUrls.filter((u) => u !== preferredTtsEndpointUrl)
+                ];
+            }
+
+            const body = JSON.stringify({
+                contents: [{ role: 'user', parts: [{ text: buildAtlasTtsPrompt(text) }] }],
+                generationConfig: {
+                    responseModalities: ['AUDIO'],
+                    speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: ATLAS_VOICE_NAME } } }
+                }
+            });
+
+            let last = null;
+            const notes = [];
+            for (const url of orderedUrls) {
+                if (signal && signal.aborted) throw new DOMException('Aborted', 'AbortError');
+                const name = url.includes('aiplatform') ? 'Vertex' : 'Gemini';
+                try {
+                    const r = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+                        body,
+                        signal
+                    });
+                    if (r.ok) {
+                        preferredTtsEndpointUrl = url;
+                        return r;
+                    }
+                    notes.push(`${name}: HTTP ${r.status}`);
+                    last = r;
+                } catch (e) {
+                    if (e && e.name === 'AbortError') throw e;
+                    notes.push(`${name}: sin conexión (${e && e.message ? e.message : 'error de red'})`);
+                }
+            }
+            if (!last) throw new Error(notes.join(' · '));
+            last._notes = notes;
+            return last;
+        }
+
+        async function synthesizeAtlasAudio(cleanText, signal) {
+            const cached = readCachedAudioSrc(cleanText);
+            if (cached) return cached;
+
+            const cacheKey = getTtsCacheKey(cleanText);
+            if (ttsInflightRequests.has(cacheKey)) {
+                return ttsInflightRequests.get(cacheKey);
+            }
+
+            const promise = (async () => {
+                let endpoint = resolveAtlasTtsEndpoint();
+                const idLooksUnset = /PON-AQUI/.test(String(window.ATLAS_FIREBASE_PROJECT_ID || ''));
+                let directKey = '';
+                if (!endpoint || idLooksUnset) {
+                    directKey = getAtlasGeminiKey();
+                    if (!directKey) {
+                        const missingErr = new Error('MISSING_GEMINI_KEY');
+                        missingErr.code = 'MISSING_GEMINI_KEY';
+                        throw missingErr;
+                    }
+                    endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent';
+                }
+                const isDirect = !!directKey;
+
+                const response = isDirect
+                    ? await fetchDirectTts(directKey, cleanText, signal)
+                    : await fetch(endpoint, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            text: cleanText,
+                            model: 'gemini-2.5-flash-preview-tts',
+                            voiceName: ATLAS_VOICE_NAME,
+                            languageCode: 'es-419',
+                            voiceProfile: ATLAS_VOICE_PROFILE,
+                            stylePrompt: ATLAS_VOICE_PROFILE
+                        }),
+                        signal
+                    });
+
+                if (!response.ok) {
+                    let backendDetail = '';
+                    try {
+                        const errJson = await response.json();
+                        const em = errJson && ((errJson.error && errJson.error.message) || (typeof errJson.error === 'string' ? errJson.error : '') || errJson.message);
+                        backendDetail = em ? ` (${em})` : '';
+                    } catch (parseErr) {}
+                    throw new Error(`HTTP ${response.status}${backendDetail}`);
+                }
+
+                const data = await response.json();
+                const inlinePart =
+                    data?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData ||
+                    data?.inlineData ||
+                    (data?.audioBase64 ? { data: data.audioBase64, mimeType: data.mimeType || 'audio/L16;rate=24000' } : null);
+
+                if (!inlinePart || !inlinePart.data) {
+                    throw new Error('Sin datos de audio.');
+                }
+
+                const mime = inlinePart.mimeType || 'audio/L16;rate=24000';
+                const audioSrc = inlinePart.audioUrl
+                    ? inlinePart.audioUrl
+                    : (mime.includes('wav') || mime.includes('mp3') || mime.includes('ogg')
+                        ? `data:${mime};base64,${inlinePart.data}`
+                        : pcm16Base64ToWavDataUrl(inlinePart.data, 24000));
+
+                writeCachedAudioSrc(cleanText, audioSrc);
+                return audioSrc;
+            })();
+
+            ttsInflightRequests.set(cacheKey, promise);
+            try {
+                return await promise;
+            } finally {
+                ttsInflightRequests.delete(cacheKey);
+            }
+        }
+
+        function prefetchLevelItemsAudio(lvl) {
+            if (!lvl || !Array.isArray(lvl.items) || !appState.voiceEnabled) return;
+            const key = getAtlasGeminiKey();
+            const endpoint = resolveAtlasTtsEndpoint();
+            const idLooksUnset = /PON-AQUI/.test(String(window.ATLAS_FIREBASE_PROJECT_ID || ''));
+            if (!key && (!endpoint || idLooksUnset)) return;
+
+            lvl.items.forEach((item, idx) => {
+                if (idx === appState.selectedItemIndex) return;
+                const vis = (lvl.itemVisuals && lvl.itemVisuals[item]) || { tag: item };
+                const phrase = vis.tag && vis.tag !== item ? `${item}, como en ${vis.tag}.` : `${item}.`;
+                if (!readCachedAudioSrc(phrase)) {
+                    setTimeout(() => {
+                        synthesizeAtlasAudio(phrase, null).catch(() => {});
+                    }, idx * 140);
+                }
+            });
+        }
+
+        async function speak(text, tag = 'ATLAS', force = false) {
+            const cleanText = String(text || '').trim();
+            if (!cleanText) return;
+
+            const voiceMeta = `Voz masculina · ${ATLAS_VOICE_NAME} · es-419 (1.12x)`;
+            showSpeechBanner(cleanText, tag, false, voiceMeta);
+
+            if (!appState.voiceEnabled && !force) return;
+
+            stopAtlasSpeech();
+            const myToken = ++speechGenerationToken;
+            const abortController = new AbortController();
+            currentTtsAbortController = abortController;
+
+            try {
+                const fromCache = !!readCachedAudioSrc(cleanText);
+                showSpeechBanner(
+                    cleanText,
+                    tag,
+                    false,
+                    fromCache ? `${voiceMeta} · Caché instantánea` : `${voiceMeta} · Sintetizando...`
+                );
+
+                const audioSrc = await synthesizeAtlasAudio(cleanText, abortController.signal);
+                if (abortController.signal.aborted || myToken !== speechGenerationToken) return;
+
+                const audio = new Audio(audioSrc);
+                audio.playbackRate = 1.12;
+                audio.preservesPitch = true;
+                currentAudioElement = audio;
+                showSpeechBanner(cleanText, tag, false, `${voiceMeta} · Hablando`);
+                await audio.play().catch(() => {});
+            } catch (error) {
+                if (error && error.name === 'AbortError') return;
+                if (error && error.code === 'MISSING_GEMINI_KEY') {
+                    openAtlasKeyPanel();
+                }
+            } finally {
+                if (currentTtsAbortController === abortController) {
+                    currentTtsAbortController = null;
+                }
+            }
+        }
+
+        function testJarvisVoice() {
+            speak('Hola, soy ATLAS. Listos para avanzar rápido y claro.', 'SALUDO', true);
+        }
+
+        function getAdaptiveGreeting(lvl, activeItem) {
+            const name = appState.currentUserProfile && appState.currentUserProfile.displayName
+                ? appState.currentUserProfile.displayName.split(' ')[0]
+                : '';
+            const who = name ? `${name}, ` : '';
+            const vis = (lvl.itemVisuals && lvl.itemVisuals[activeItem]) || { tag: activeItem };
+            const contextPhrase = vis.tag && vis.tag !== activeItem ? `"${activeItem}" como en "${vis.tag}"` : `"${activeItem}"`;
+            const modMap = {
+                aprender: `Observa ${contextPhrase} y escucha su sonido.`,
+                practicar: `Traza ${contextPhrase} o dilo en voz alta.`,
+                evaluar: `Responde el reto del Nivel ${lvl.level}.`,
+                desbloquear: `Avanza al siguiente paso cuando estés listo.`
+            };
+            return `${who}${modMap[appState.selectedModule] || lvl.summary}`;
+        }
+
+        function repeatCurrentActivityInstructions() {
+            const lvl = getLevelObj();
+            const item = getActiveItem(lvl);
+            speak(`Nivel ${lvl.level}, ${lvl.title}. ${getAdaptiveGreeting(lvl, item)}`, 'INSTRUCCIÓN', true);
+        }
+
+        function requestAtlasHint() {
+            const lvl = getLevelObj();
+            const item = getActiveItem(lvl);
+            const challenge = getSentenceChallengeForItem(lvl, item);
+            const vis = (lvl.itemVisuals && lvl.itemVisuals[item]) || { tag: item };
+            const wordAssoc = vis.tag && vis.tag !== item ? ` Piensa en "${vis.tag}".` : '';
+            const hints = [
+                `Pista: escucha "${item}" y fíjate en su forma.${wordAssoc}`,
+                `Pista: traza "${item}" o repítelo claro al micrófono.`,
+                `Pista: oración para "${item}": "${challenge.expectedSentence}".`
+            ];
+            const hintMsg = hints[appState.hintStep % hints.length];
+            appState.hintStep += 1;
+            speak(hintMsg, 'PISTA', true);
+        }
+
+        function toggleAtlasLiveConversation() {
+            appState.liveConversationActive = !appState.liveConversationActive;
+            const btn = document.getElementById('btnLiveConversation');
+            if (btn) {
+                btn.textContent = appState.liveConversationActive ? '🎙️ Conversación: Activa' : '🎙️ Modo Conversación';
+            }
+            if (appState.liveConversationActive) {
+                const item = getActiveItem();
+                speak(`Conversación lista en "${item}". Pulsa Hablar.`, 'CONVERSACIÓN', true);
+            } else {
+                releaseMicLock();
+                speak('Conversación en pausa.', 'PAUSA', true);
+            }
+        }
+
+        let traceCtx = null;
+        let isDrawingTrace = false;
+        let traceStrokesCount = 0;
+        let tracePointsCount = 0;
+
+        function drawTraceGuide(canvas, ctx) {
+            const rect = canvas.getBoundingClientRect();
+            const w = rect.width || 320;
+            const h = rect.height || 170;
+            ctx.clearRect(0, 0, w, h);
+
+            ctx.save();
+            ctx.strokeStyle = '#CBD5E1';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([6, 6]);
+            ctx.beginPath();
+            ctx.moveTo(16, h * 0.25);
+            ctx.lineTo(w - 16, h * 0.25);
+            ctx.moveTo(16, h * 0.78);
+            ctx.lineTo(w - 16, h * 0.78);
+            ctx.stroke();
+
+            const item = getActiveItem();
+            const fontSize = item.length <= 2 ? 78 : item.length <= 5 ? 52 : 34;
+            ctx.font = `900 ${fontSize}px Inter, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#E2E8F0';
+            ctx.fillText(item, w / 2, h / 2);
+            ctx.restore();
+        }
+
+        function initTraceCanvas() {
+            const canvas = document.getElementById('traceCanvas');
+            if (!canvas) return;
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            const width = Math.max(240, rect.width || 320);
+            const height = 170;
+
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            traceCtx = canvas.getContext('2d');
+            traceCtx.scale(dpr, dpr);
+            traceStrokesCount = 0;
+            tracePointsCount = 0;
+            drawTraceGuide(canvas, traceCtx);
+
+            const getCoords = (ev) => {
+                const box = canvas.getBoundingClientRect();
+                const point = ev.touches && ev.touches[0] ? ev.touches[0] : ev;
+                return { x: point.clientX - box.left, y: point.clientY - box.top };
+            };
+
+            const startDraw = (ev) => {
+                ev.preventDefault();
+                isDrawingTrace = true;
+                traceStrokesCount += 1;
+                const { x, y } = getCoords(ev);
+                traceCtx.strokeStyle = '#0B63CE';
+                traceCtx.lineWidth = 6;
+                traceCtx.lineCap = 'round';
+                traceCtx.lineJoin = 'round';
+                traceCtx.setLineDash([]);
+                traceCtx.beginPath();
+                traceCtx.moveTo(x, y);
+            };
+
+            const moveDraw = (ev) => {
+                if (!isDrawingTrace) return;
+                ev.preventDefault();
+                tracePointsCount += 1;
+                const { x, y } = getCoords(ev);
+                traceCtx.lineTo(x, y);
+                traceCtx.stroke();
+            };
+
+            const endDraw = () => { isDrawingTrace = false; };
+
+            canvas.onmousedown = startDraw;
+            canvas.onmousemove = moveDraw;
+            window.addEventListener('mouseup', endDraw);
+            canvas.ontouchstart = startDraw;
+            canvas.ontouchmove = moveDraw;
+            canvas.ontouchend = endDraw;
+        }
+
+        function clearTraceCanvas() {
+            const canvas = document.getElementById('traceCanvas');
+            if (!canvas || !traceCtx) return;
+            traceStrokesCount = 0;
+            tracePointsCount = 0;
+            drawTraceGuide(canvas, traceCtx);
+            const feedbackEl = document.getElementById('traceFeedback');
+            if (feedbackEl) feedbackEl.textContent = `Pizarra limpia. Dibuja "${getActiveItem()}" siguiendo la guía.`;
+        }
+
+        function evaluateTraceAttempt() {
+            const lvl = getLevelObj();
+            const item = getActiveItem(lvl);
+            const feedbackEl = document.getElementById('traceFeedback');
+            if (tracePointsCount < 10) {
+                const msg = `Trazo incompleto. Sigue toda la guía de "${item}".`;
+                if (feedbackEl) feedbackEl.textContent = msg;
+                speak(msg, 'REVISIÓN');
+                return;
+            }
+            const msg = `Bien hecho, completaste "${item}".`;
+            if (feedbackEl) feedbackEl.textContent = msg;
+            recordHistory(`Trazado practicado: "${item}" en Nivel ${lvl.level}`);
+            speak(msg, 'BIEN HECHO');
+        }
+
+        function checkVisualChoice(chosenOption, targetItem) {
+            const lvl = getLevelObj();
+            const feedbackEl = document.getElementById('visualChoiceFeedback');
+            const isCorrect = String(chosenOption).trim().toLowerCase() === String(targetItem).trim().toLowerCase();
+            if (isCorrect) {
+                const msg = `¡Correcto! "${chosenOption}" coincide con "${targetItem}".`;
+                if (feedbackEl) {
+                    feedbackEl.className = 'text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5';
+                    feedbackEl.textContent = msg;
+                }
+                recordHistory(`Asociación visual correcta: "${chosenOption}" (Nivel ${lvl.level})`);
+                speak(msg, 'CORRECTO');
+            } else {
+                const msg = `Elegiste "${chosenOption}", buscamos "${targetItem}". Inténtalo de nuevo.`;
+                if (feedbackEl) {
+                    feedbackEl.className = 'text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-2.5';
+                    feedbackEl.textContent = msg;
+                }
+                speak(msg, 'PISTA');
+            }
+        }
+
+        function addWordToSentence(word) {
+            appState.assembledWords.push(word);
+            appState.sentenceFeedbackMsg = '';
+            appState.sentenceFeedbackCorrect = null;
+            renderActiveLevel();
+        }
+
+        function removeAssembledWordAt(index) {
+            const idx = Number(index);
+            if (idx < 0 || idx >= appState.assembledWords.length) return;
+            appState.assembledWords.splice(idx, 1);
+            appState.sentenceFeedbackMsg = '';
+            appState.sentenceFeedbackCorrect = null;
+            renderActiveLevel();
+        }
+
+        function clearAssembledWords() {
+            const lvl = getLevelObj();
+            const item = getActiveItem(lvl);
+            const challenge = getSentenceChallengeForItem(lvl, item);
+            appState.assembledWords = [];
+            appState.sentenceWordOrder = buildScrambledSentenceOrder(challenge.sentenceWords);
+            appState.sentenceFeedbackMsg = '';
+            appState.sentenceFeedbackCorrect = null;
+            renderActiveLevel();
+        }
+
+        function verifyAssembledSentence() {
+            const lvl = getLevelObj();
+            const item = getActiveItem(lvl);
+            const challenge = getSentenceChallengeForItem(lvl, item);
+            const built = appState.assembledWords.join(' ').trim();
+            const target = challenge.expectedSentence;
+
+            if (!built) {
+                const msg = 'Toca las palabras de arriba en orden para formar la oración.';
+                appState.sentenceFeedbackMsg = msg;
+                appState.sentenceFeedbackCorrect = null;
+                renderActiveLevel();
+                speak(msg, 'AVISO');
+                return;
+            }
+
+            const normBuilt = built.toLowerCase().replace(/[.,!?]/g, '').trim();
+            const normTarget = target.toLowerCase().replace(/[.,!?]/g, '').trim();
+
+            if (normBuilt === normTarget) {
+                const msg = `¡Excelente! "${built}" está bien ordenada.`;
+                appState.sentenceFeedbackMsg = msg;
+                appState.sentenceFeedbackCorrect = true;
+                recordHistory(`Oración armada correctamente en Nivel ${lvl.level}: "${built}"`);
+                renderActiveLevel();
+                speak(msg, 'GENIAL');
+            } else {
+                const msg = `Formaste "${built}". El orden correcto es "${target}".`;
+                appState.sentenceFeedbackMsg = msg;
+                appState.sentenceFeedbackCorrect = false;
+                renderActiveLevel();
+                speak(msg, 'REVISAR');
+            }
+        }
+
+        function submitLevelQuiz(answerChoice) {
+            const lvl = getLevelObj();
+            const isCorrect = answerChoice === lvl.quizAnswer;
+            appState.quizResults[lvl.level] = isCorrect ? 100 : 50;
+            appState.quizFeedbackCorrect = isCorrect;
+            appState.quizFeedbackMsg = isCorrect
+                ? `¡Correcto! "${answerChoice}".`
+                : `No es "${answerChoice}", la respuesta correcta es "${lvl.quizAnswer}".`;
+            recordHistory(`Evaluación Nivel ${lvl.level}: ${isCorrect ? '100%' : '50%'} ("${answerChoice}")`);
+            speak(appState.quizFeedbackMsg, isCorrect ? 'EXCELENTE' : 'EXPLICACIÓN');
+            renderAll();
+        }
+
+        function completeCurrentModule() {
+            const lvl = getLevelObj();
+            const modKey = `L${lvl.level}_${appState.selectedModule}`;
+            if (!appState.completedModules.includes(modKey)) {
+                appState.completedModules.push(modKey);
+            }
+
+            const modIndex = MODULES_LIST.findIndex((m) => m.id === appState.selectedModule);
+            if (modIndex < MODULES_LIST.length - 1) {
+                appState.selectedModule = MODULES_LIST[modIndex + 1].id;
+            } else if (lvl.level < CURRICULUM.length) {
+                appState.selectedLevel = lvl.level + 1;
+                appState.selectedModule = 'aprender';
+                appState.selectedItemIndex = 0;
+            }
+
+            appState.assembledWords = [];
+            appState.sentenceWordOrder = [];
+            appState.sentenceFeedbackMsg = '';
+            appState.sentenceFeedbackCorrect = null;
+            appState.quizFeedbackMsg = '';
+            appState.quizFeedbackCorrect = null;
+
+            const msg = `¡Listo! Módulo completado, seguimos avanzando.`;
+            recordHistory(`Completó ${modKey}`);
+            speak(msg, 'AVANCE');
+            renderAll();
+        }
+
+        let activeMicStream = null;
+
+        function stopActiveMicStream() {
+            if (activeMicStream) {
+                try { activeMicStream.getTracks().forEach((track) => track.stop()); } catch (e) {}
+                activeMicStream = null;
+            }
+        }
+
+        function releaseMicLock() {
+            appState.micLocked = false;
+            appState.micPermissionRequestInProgress = false;
+            try { if (appState.recognitionInstance) appState.recognitionInstance.stop(); } catch (e) {}
+            appState.recognitionInstance = null;
+            stopActiveMicStream();
+        }
+
+        async function ensureMicrophoneAccess() {
+            if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
+                return { ok: false, reason: 'Este navegador no soporta el acceso directo al micrófono.' };
+            }
+            appState.micPermissionRequestInProgress = true;
+            try {
+                stopActiveMicStream();
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                activeMicStream = stream;
+                return { ok: true, stream };
+            } catch (err) {
+                return { ok: false, reason: 'No se pudo acceder al micrófono.' };
+            } finally {
+                appState.micPermissionRequestInProgress = false;
+            }
+        }
+
+        async function startPronunciationCheck(targetPhrase) {
+            const lvl = getLevelObj();
+            const cleanTarget = String(targetPhrase || getActiveItem(lvl) || '').trim();
+            const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+            if (!SpeechRecognitionAPI) {
+                const msg = 'Tu navegador no permite usar el micrófono aquí.';
+                appState.lastPronunciationFeedback = msg;
+                speak(msg, 'NO SOPORTADO');
+                renderActiveLevel();
+                return;
+            }
+
+            stopAtlasSpeech();
+            releaseMicLock();
+            appState.micLocked = true;
+
+            const micAccess = await ensureMicrophoneAccess();
+            if (!micAccess.ok) {
+                releaseMicLock();
+                appState.lastPronunciationFeedback = micAccess.reason;
+                showSpeechBanner(micAccess.reason, 'MICRÓFONO', true);
+                renderActiveLevel();
+                return;
+            }
+
+            const recognition = new SpeechRecognitionAPI();
+            recognition.lang = 'es-419';
+            recognition.interimResults = true;
+            recognition.maxAlternatives = 1;
+            appState.recognitionInstance = recognition;
+            showSpeechBanner(`Te escucho. Di: "${cleanTarget}".`, 'ESCUCHANDO');
+
+            let finalTranscript = '';
+
+            recognition.onresult = (event) => {
+                let transcript = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    transcript += event.results[i][0].transcript;
+                }
+                finalTranscript = transcript.trim();
+                appState.lastSpokenCapture = finalTranscript;
+            };
+
+            recognition.onerror = () => {
+                releaseMicLock();
+                appState.lastPronunciationFeedback = 'No te escuché bien. Pulsa Hablar e inténtalo de nuevo.';
+                renderActiveLevel();
+            };
+
+            recognition.onend = () => {
+                releaseMicLock();
+                const captured = (finalTranscript || appState.lastSpokenCapture || '').trim();
+                if (!captured) {
+                    appState.lastPronunciationFeedback = `No se escuchó ninguna palabra. Pulsa "Hablar" y pronuncia "${cleanTarget}".`;
+                    renderActiveLevel();
+                    return;
+                }
+                appState.lastSpokenCapture = captured;
+                const normCaptured = captured.toLowerCase().replace(/[.,!?¿¡]/g, '').trim();
+                const normTarget = cleanTarget.toLowerCase().replace(/[.,!?¿¡]/g, '').trim();
+                const matched = normTarget.length === 1
+                    ? normCaptured.split(/\s+/).includes(normTarget) || normCaptured === normTarget
+                    : normCaptured.includes(normTarget) || normTarget.includes(normCaptured);
+
+                if (matched) {
+                    appState.lastPronunciationFeedback = `¡Muy bien! Escuché "${captured}", coincide con "${cleanTarget}".`;
+                    recordHistory(`Pronunciación registrada para "${cleanTarget}": "${captured}"`);
+                    speak(`¡Muy bien! "${captured}".`, 'BIEN HECHO', true);
+                } else {
+                    appState.lastPronunciationFeedback = `Escuché "${captured}", objetivo: "${cleanTarget}". Inténtalo de nuevo.`;
+                    speak(`Escuché "${captured}". Prueba decir "${cleanTarget}" otra vez.`, 'REVISAR', true);
+                }
+                renderActiveLevel();
+            };
+
+            try { recognition.start(); } catch (e) { releaseMicLock(); }
+        }
+
+        function selectLevel(levelNum) {
+            appState.selectedLevel = Number(levelNum);
+            appState.selectedItemIndex = 0;
+            appState.assembledWords = [];
+            appState.sentenceWordOrder = [];
+            appState.sentenceFeedbackMsg = '';
+            appState.sentenceFeedbackCorrect = null;
+            appState.quizFeedbackMsg = '';
+            appState.quizFeedbackCorrect = null;
+            appState.hintStep = 0;
+            renderAll();
+            const lvl = getLevelObj();
+            const item = getActiveItem(lvl);
+            prefetchLevelItemsAudio(lvl);
+            speak(`Nivel ${lvl.level}, ${lvl.title}. ${getAdaptiveGreeting(lvl, item)}`, 'NIVEL');
+        }
+
+        function selectModule(modId) {
+            appState.selectedModule = modId;
+            renderActiveLevel();
+        }
+
+        function selectItemIndex(idx) {
+            const lvl = getLevelObj();
+            const nextIdx = Math.max(0, Math.min(Number(idx), lvl.items.length - 1));
+            appState.selectedItemIndex = nextIdx;
+            const item = getActiveItem(lvl);
+            const challenge = getSentenceChallengeForItem(lvl, item);
+            appState.assembledWords = [];
+            appState.sentenceWordOrder = buildScrambledSentenceOrder(challenge.sentenceWords);
+            appState.sentenceFeedbackMsg = '';
+            appState.sentenceFeedbackCorrect = null;
+            appState.quizFeedbackMsg = '';
+            appState.quizFeedbackCorrect = null;
+
+            const vis = (lvl.itemVisuals && lvl.itemVisuals[item]) || { tag: item };
+            const spokenLine = vis.tag && vis.tag !== item ? `${item}, como en ${vis.tag}.` : `${item}.`;
+
+            renderActiveLevel();
+            prefetchLevelItemsAudio(lvl);
+            speak(spokenLine, 'PRÁCTICA');
+        }
+
+        function renderLevelsGrid() {
+            const container = document.getElementById('levelsGrid');
+            if (!container) return;
+
+            container.innerHTML = CURRICULUM.map((lvl) => {
+                const isSelected = lvl.level === appState.selectedLevel;
+                const completedInLevel = MODULES_LIST.filter((m) =>
+                    appState.completedModules.includes(`L${lvl.level}_${m.id}`)
+                ).length;
+                const pct = Math.round((completedInLevel / MODULES_LIST.length) * 100);
+
+                return `
+                    <button
+                        type="button"
+                        onclick="selectLevel(${lvl.level})"
+                        class="text-left p-4 rounded-3xl border-2 transition cursor-pointer flex flex-col justify-between space-y-3 ${
+                            isSelected
+                                ? 'border-[#0B63CE] bg-sky-50/70 shadow-md scale-[1.01]'
+                                : 'border-slate-200 bg-white hover:border-sky-300'
+                        }"
+                    >
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl">${lvl.icon}</span>
+                            <span class="text-[11px] font-black px-2.5 py-0.5 rounded-full ${
+                                isSelected ? 'bg-[#0B63CE] text-white' : 'bg-slate-100 text-slate-700'
+                            }">
+                                Nivel ${lvl.level}
+                            </span>
+                        </div>
+                        <div>
+                            <div class="text-sm font-black text-slate-900 leading-tight">${lvl.title}</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5 line-clamp-1">${lvl.skill}</div>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-[#2E9E5B] rounded-full transition-all" style="width: ${pct}%"></div>
+                            </div>
+                            <div class="text-[10px] font-bold text-slate-500">${pct}% completado</div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderActiveLevel() {
+            const container = document.getElementById('activeLevelContainer');
+            if (!container) return;
+
+            const lvl = getLevelObj();
+            const activeItem = getActiveItem(lvl);
+            const activeVisual = (lvl.itemVisuals && lvl.itemVisuals[activeItem]) || { icon: lvl.icon, tag: activeItem };
+            const sentenceChallenge = getSentenceChallengeForItem(lvl, activeItem);
+
+            const modulesTabsHtml = MODULES_LIST.map((mod) => {
+                const isActive = mod.id === appState.selectedModule;
+                const isDone = appState.completedModules.includes(`L${lvl.level}_${mod.id}`);
+                return `
+                    <button
+                        type="button"
+                        onclick="selectModule('${mod.id}')"
+                        class="px-3.5 py-2.5 rounded-2xl text-xs font-extrabold flex items-center gap-1.5 border transition cursor-pointer ${
+                            isActive
+                                ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                                : isDone
+                                    ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                        }"
+                    >
+                        <span>${isDone ? '✅' : mod.icon}</span>
+                        <span>${mod.label}</span>
+                    </button>
+                `;
+            }).join('');
+
+            const itemsCardsHtml = lvl.items.map((it, idx) => {
+                const vis = (lvl.itemVisuals && lvl.itemVisuals[it]) || { icon: lvl.icon, tag: it };
+                const selected = idx === appState.selectedItemIndex;
+                return `
+                    <button
+                        type="button"
+                        onclick="selectItemIndex(${idx})"
+                        class="p-3.5 rounded-3xl border-2 text-center transition cursor-pointer flex flex-col items-center justify-center space-y-1.5 ${
+                            selected
+                                ? 'border-[#0B63CE] bg-sky-50 shadow-sm scale-[1.03]'
+                                : 'border-slate-200 bg-white hover:border-sky-300'
+                        }"
+                    >
+                        <span class="text-3xl sm:text-4xl">${vis.icon}</span>
+                        <span class="text-lg sm:text-xl font-black text-slate-900">${it}</span>
+                        <span class="text-[11px] font-bold text-slate-500">${vis.tag}</span>
+                    </button>
+                `;
+            }).join('');
+
+            const visualOptionsHtml = lvl.items.map((opt) => {
+                const vis = (lvl.itemVisuals && lvl.itemVisuals[opt]) || { icon: '🔹', tag: opt };
+                return `
+                    <button
+                        type="button"
+                        onclick="checkVisualChoice('${opt}', '${activeItem}')"
+                        class="px-3.5 py-2 rounded-2xl bg-white hover:bg-sky-50 border border-slate-300 text-xs font-extrabold text-slate-800 flex items-center gap-1.5 transition cursor-pointer"
+                    >
+                        <span>${vis.icon}</span>
+                        <span>${opt}</span>
+                    </button>
+                `;
+            }).join('');
+
+            const scrambledWords = ensureSentenceOrderForLevel(lvl, activeItem);
+            const poolButtonsHtml = scrambledWords.map((w) => `
+                <button
+                    type="button"
+                    onclick="addWordToSentence('${w.replace(/'/g, "\\'")}')"
+                    class="px-3.5 py-2 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-950 text-xs sm:text-sm font-extrabold transition cursor-pointer"
+                >
+                    ${w}
+                </button>
+            `).join('');
+
+            const assembledChipsHtml = appState.assembledWords.length > 0
+                ? appState.assembledWords.map((w, idx) => `
+                    <button
+                        type="button"
+                        onclick="removeAssembledWordAt(${idx})"
+                        title="Toca para quitar esta palabra"
+                        class="px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 border border-sky-300 hover:border-rose-300 text-slate-900 text-xs font-black inline-flex items-center gap-1.5 transition cursor-pointer"
+                    >
+                        <span>${w}</span>
+                        <span class="text-slate-400 hover:text-rose-600 text-[10px]">✕</span>
+                    </button>
+                `).join('')
+                : `<span class="text-xs font-bold text-slate-500">✨ Toca las palabras de arriba en el orden correcto</span>`;
+
+            const quizOptionsHtml = lvl.quizOptions.map((opt) => `
+                <button
+                    type="button"
+                    onclick="submitLevelQuiz('${opt.replace(/'/g, "\\'")}')"
+                    class="w-full text-left px-4 py-3 rounded-2xl bg-white hover:bg-amber-50 border border-slate-300 hover:border-amber-400 text-xs sm:text-sm font-extrabold text-slate-900 transition cursor-pointer"
+                >
+                    ${opt}
+                </button>
+            `).join('');
+
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-14 h-14 rounded-3xl bg-sky-100 text-3xl flex items-center justify-center shrink-0">
+                                ${lvl.icon}
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-black uppercase tracking-wider text-[#0B63CE]">Nivel ${lvl.level}</span>
+                                    <span class="text-xs text-slate-400">•</span>
+                                    <span class="text-xs font-bold text-slate-500">${lvl.skill}</span>
+                                </div>
+                                <h3 class="text-xl sm:text-2xl font-black text-slate-900">${lvl.title}</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">${lvl.visualPrompt}</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button
+                                type="button"
+                                onclick="speak('${activeItem.replace(/'/g, "\\'")}', 'SONIDO', true)"
+                                class="px-4 py-2.5 rounded-2xl bg-[#0B63CE] hover:bg-blue-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer"
+                            >
+                                🔊 Escuchar "${activeItem}"
+                            </button>
+                            <button
+                                type="button"
+                                onclick="requestAtlasHint()"
+                                class="px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs sm:text-sm font-extrabold transition cursor-pointer"
+                            >
+                                💡 Pedir pista
+                            </button>
+                            <button
+                                type="button"
+                                onclick="completeCurrentModule()"
+                                class="px-4 py-2.5 rounded-2xl bg-[#2E9E5B] hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer"
+                            >
+                                ✅ Completar y avanzar →
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        ${modulesTabsHtml}
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                        ${itemsCardsHtml}
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                        <div class="p-4 sm:p-5 rounded-3xl bg-slate-50 border-2 border-slate-200/80 space-y-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-800 flex items-center justify-center text-xl">✍️</span>
+                                    <div>
+                                        <h4 class="text-sm font-black text-slate-900">Traza e Identifica</h4>
+                                        <span class="text-[11px] font-semibold text-slate-500">${activeVisual.icon} ${activeVisual.tag}</span>
+                                    </div>
+                                </div>
+                                <span class="text-2xl font-black text-[#0B63CE] bg-white px-3 py-1 rounded-2xl border border-slate-200">${activeItem}</span>
+                            </div>
+
+                            <div class="bg-white rounded-3xl border-2 border-dashed border-sky-300 p-2">
+                                <canvas id="traceCanvas" class="w-full h-[170px] rounded-2xl block"></canvas>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button
+                                    type="button"
+                                    onclick="evaluateTraceAttempt()"
+                                    class="px-4 py-2.5 rounded-2xl bg-[#2E9E5B] hover:bg-emerald-700 text-white text-xs font-extrabold transition cursor-pointer"
+                                >
+                                    ✅ Revisar trazo
+                                </button>
+                                <button
+                                    type="button"
+                                    onclick="clearTraceCanvas()"
+                                    class="px-4 py-2.5 rounded-2xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold transition cursor-pointer"
+                                >
+                                    🧹 Limpiar
+                                </button>
+                            </div>
+
+                            <p id="traceFeedback" class="text-xs text-slate-700 font-semibold bg-white rounded-2xl px-3 py-2 border border-slate-200">
+                                Dibuja "${activeItem}" siguiendo la guía punteada.
+                            </p>
+
+                            <div class="pt-3 border-t border-slate-200 space-y-2.5">
+                                <div class="text-xs font-black text-slate-800">🎯 Selecciona la tarjeta que corresponde a "${activeItem}"</div>
+                                <div class="flex flex-wrap gap-2">
+                                    ${visualOptionsHtml}
+                                </div>
+                                <div id="visualChoiceFeedback" class="text-xs text-slate-600"></div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 sm:p-5 rounded-3xl bg-slate-50 border-2 border-slate-200/80 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl">🎙️</span>
+                                    <div>
+                                        <h4 class="text-sm font-black text-slate-900">Pronunciación y Oraciones</h4>
+                                        <span class="text-[11px] font-semibold text-slate-500">Objetivo: ${activeItem}</span>
+                                    </div>
+                                </div>
+                                <button
+                                    type="button"
+                                    onclick="event.preventDefault(); startPronunciationCheck('${activeItem.replace(/'/g, "\\'")}')"
+                                    class="px-4 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm transition cursor-pointer"
+                                >
+                                    🎙️ Hablar "${activeItem}"
+                                </button>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 space-y-1">
+                                <div class="text-xs font-black text-sky-950">🎧 Lo que escuchó ATLAS: <span class="underline">"${appState.lastSpokenCapture || 'Aún sin grabar'}"</span></div>
+                                <p class="text-xs text-sky-900 font-medium">${appState.lastPronunciationFeedback}</p>
+                            </div>
+
+                            <div class="p-3.5 rounded-3xl bg-white border border-slate-200 space-y-2.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-black text-slate-900">🧩 Ordena las palabras para formar: "${sentenceChallenge.expectedSentence}"</span>
+                                    <button
+                                        type="button"
+                                        onclick="clearAssembledWords()"
+                                        class="text-xs font-bold text-rose-600 hover:underline cursor-pointer"
+                                    >
+                                        Reiniciar
+                                    </button>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    ${poolButtonsHtml}
+                                </div>
+                                <div class="p-2.5 rounded-2xl bg-slate-50 border border-dashed border-slate-300 min-h-[44px] flex flex-wrap items-center gap-1.5">
+                                    ${assembledChipsHtml}
+                                </div>
+                                <button
+                                    type="button"
+                                    onclick="verifyAssembledSentence()"
+                                    class="px-4 py-2 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition cursor-pointer"
+                                >
+                                    Comprobar oración
+                                </button>
+                                <div id="sentenceFeedback" class="text-xs font-bold ${
+                                    appState.sentenceFeedbackCorrect === true
+                                        ? 'text-emerald-700'
+                                        : appState.sentenceFeedbackCorrect === false
+                                            ? 'text-rose-700'
+                                            : 'text-slate-700'
+                                }">${appState.sentenceFeedbackMsg}</div>
+                            </div>
+
+                            <div class="p-3.5 rounded-3xl bg-amber-50/70 border border-amber-200 space-y-2.5">
+                                <div class="text-xs font-black text-amber-950">🏆 Reto rápido: ${lvl.quizQuestion}</div>
+                                <div class="space-y-1.5">
+                                    ${quizOptionsHtml}
+                                </div>
+                                <div id="quizFeedback" class="text-xs font-bold ${
+                                    appState.quizFeedbackCorrect === true
+                                        ? 'text-emerald-700'
+                                        : appState.quizFeedbackCorrect === false
+                                            ? 'text-rose-700'
+                                            : 'text-slate-800'
+                                }">${appState.quizFeedbackMsg}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            requestAnimationFrame(() => {
+                initTraceCanvas();
+            });
+        }
+
+        function updateStatsAndPanels() {
+            const totalModules = CURRICULUM.length * MODULES_LIST.length;
+            const completedCount = appState.completedModules.length;
+            const globalPct = Math.round((completedCount / totalModules) * 100);
+            const quizScores = Object.values(appState.quizResults);
+            const avgAccuracy = quizScores.length > 0
+                ? Math.round(quizScores.reduce((a, b) => a + b, 0) / quizScores.length)
+                : 0;
+
+            const elLvl = document.getElementById('statCurrentLevel');
+            const elProg = document.getElementById('statGlobalProgress');
+            const elComp = document.getElementById('statCompletedCount');
+            const elAcc = document.getElementById('statQuizAccuracy');
+
+            if (elLvl) elLvl.textContent = `Nivel ${appState.selectedLevel}`;
+            if (elProg) elProg.textContent = `${globalPct}%`;
+            if (elComp) elComp.textContent = `${completedCount} / ${totalModules}`;
+            if (elAcc) elAcc.textContent = `${avgAccuracy}%`;
+
+            const histEl = document.getElementById('studentHistoryList');
+            if (histEl) {
+                histEl.innerHTML = appState.history.length > 0
+                    ? appState.history.map((h) => `<li>• ${h}</li>`).join('')
+                    : `<li>Todavía no has completado actividades en esta sesión.</li>`;
+            }
+
+            const sumEl = document.getElementById('studentLevelsSummary');
+            if (sumEl) {
+                sumEl.innerHTML = CURRICULUM.map((lvl) => {
+                    const done = MODULES_LIST.filter((m) => appState.completedModules.includes(`L${lvl.level}_${m.id}`)).length;
+                    return `
+                        <div class="flex items-center justify-between text-xs bg-white px-3 py-2 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-800">${lvl.icon} Nivel ${lvl.level}: ${lvl.title}</span>
+                            <span class="font-black text-[#0B63CE]">${done} / ${MODULES_LIST.length}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const tutorBody = document.getElementById('tutorStudentsTable');
+            if (tutorBody) {
+                const currentName = appState.currentUserProfile?.displayName || 'Estudiante Activo (Sesión actual)';
+                const rows = [
+                    {
+                        name: currentName,
+                        level: `Nivel ${appState.selectedLevel}`,
+                        progress: `${globalPct}%`,
+                        accuracy: `${avgAccuracy}%`,
+                        rec: completedCount === 0 ? 'Iniciar Nivel 1 con apoyo auditivo.' : 'Continuar práctica de trazado y lectura en voz alta.'
+                    },
+                    {
+                        name: 'Carlos Méndez',
+                        level: 'Nivel 3',
+                        progress: '58%',
+                        accuracy: '85%',
+                        rec: 'Reforzar separación de palabras en oraciones.'
+                    },
+                    {
+                        name: 'Ana Lucía Gómez',
+                        level: 'Nivel 5',
+                        progress: '83%',
+                        accuracy: '92%',
+                        rec: 'Lista para lectura autónoma del Nivel 6.'
+                    }
+                ];
+
+                tutorBody.innerHTML = rows.map((r) => `
+                    <tr>
+                        <td class="py-3 px-3 font-extrabold text-slate-900">${r.name}</td>
+                        <td class="py-3 px-3 font-bold text-sky-700">${r.level}</td>
+                        <td class="py-3 px-3 font-bold text-emerald-700">${r.progress}</td>
+                        <td class="py-3 px-3 font-bold text-purple-700">${r.accuracy}</td>
+                        <td class="py-3 px-3 text-slate-600">${r.rec}</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function renderAll() {
+            renderLevelsGrid();
+            renderActiveLevel();
+            updateStatsAndPanels();
+        }
+
+        function switchTab(tabName) {
+            appState.currentTab = tabName;
+            ['estudiante', 'espacio', 'tutor'].forEach((t) => {
+                const view = document.getElementById(`view${t.charAt(0).toUpperCase() + t.slice(1)}`);
+                const btn = document.getElementById(`tabBtn${t.charAt(0).toUpperCase() + t.slice(1)}`);
+                if (view) view.classList.toggle('hidden', t !== tabName);
+                if (btn) {
+                    btn.className = t === tabName
+                        ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-slate-900 shadow-sm transition cursor-pointer'
+                        : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+                }
+            });
+            if (tabName === 'estudiante') setTimeout(initTraceCanvas, 40);
+        }
+
+        function hideAtlasWelcomeGate() {
+            const gate = document.getElementById('atlasWelcomeGate');
+            if (gate) gate.classList.add('hidden');
+        }
+
+        function goToHomePage() {
+            try { stopAtlasSpeech(); } catch (e) {}
+            if (appState.micPermissionRequestInProgress || appState.micLocked) return;
+            switchTab('estudiante');
+            try { closeGateAuthPanel(); } catch (e) {}
+            const gate = document.getElementById('atlasWelcomeGate');
+            if (gate) {
+                gate.classList.remove('hidden');
+                gate.scrollTop = 0;
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openGoogleSignInFlow(role) {
+            appState.pendingGateRole = role;
+            const panel = document.getElementById('gateAuthPanel');
+            const title = document.getElementById('gateAuthTitle');
+            const teacherGroup = document.getElementById('teacherCodeGroup');
+            const feedback = document.getElementById('gateAuthFeedback');
+
+            if (feedback) feedback.classList.add('hidden');
+            if (panel) panel.classList.remove('hidden');
+            if (teacherGroup) teacherGroup.classList.toggle('hidden', role !== 'teacher');
+            if (title) {
+                title.textContent = role === 'teacher'
+                    ? 'Acceso de Maestro · Validación @gmail.com'
+                    : 'Acceso de Estudiante · Cuenta @gmail.com';
+            }
+        }
+
+        function openTeacherAccessPrompt() {
+            openGoogleSignInFlow('teacher');
+        }
+
+        function closeGateAuthPanel() {
+            const panel = document.getElementById('gateAuthPanel');
+            const feedback = document.getElementById('gateAuthFeedback');
+            if (panel) panel.classList.add('hidden');
+            if (feedback) feedback.classList.add('hidden');
+        }
+
+        function completeGateGoogleSignIn() {
+            const emailInput = document.getElementById('gateGoogleEmailInput');
+            const codeInput = document.getElementById('teacherAccessCodeInput');
+            const feedback = document.getElementById('gateAuthFeedback');
+            const email = emailInput ? String(emailInput.value || '').trim().toLowerCase() : '';
+            const teacherCode = codeInput ? String(codeInput.value || '').trim() : '';
+
+            const showGateError = (msg) => {
+                if (!feedback) return;
+                feedback.className = 'text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-3';
+                feedback.textContent = msg;
+                feedback.classList.remove('hidden');
+            };
+
+            if (!email || !email.endsWith('@gmail.com') || email.indexOf('@') < 1) {
+                showGateError('Ingresa un correo de Google válido terminado en @gmail.com.');
+                return;
+            }
+
+            if (appState.pendingGateRole === 'teacher' && teacherCode !== AUTHORIZED_TEACHER_CODE) {
+                showGateError('El código de acceso para maestros no es válido.');
+                return;
+            }
+
+            const baseName = email.split('@')[0].replace(/[._-]+/g, ' ').trim() || 'Usuario';
+            const displayName = baseName.replace(/\b\w/g, (ch) => ch.toUpperCase());
+
+            appState.currentUserProfile = { email, displayName };
+            appState.roleInfo = {
+                role: appState.pendingGateRole,
+                isAuthorizedTeacher: appState.pendingGateRole === 'teacher'
+            };
+
+            if (feedback) feedback.classList.add('hidden');
+
+            const badge = document.getElementById('headerUserBadge');
+            if (badge) {
+                badge.textContent = appState.pendingGateRole === 'teacher'
+                    ? `🛡️ Maestro: ${displayName}`
+                    : `🎓 ${displayName}`;
+            }
+
+            hideAtlasWelcomeGate();
+            prefetchLevelItemsAudio(getLevelObj());
+            if (appState.pendingGateRole === 'teacher') {
+                switchTab('tutor');
+                renderAll();
+                speak(`${getTimeGreeting()}, ${displayName}. Listo en el panel.`, 'BIENVENIDO', true);
+            } else {
+                switchTab('estudiante');
+                renderAll();
+                speak(`${getTimeGreeting()}, ${displayName}. Elige una tarjeta para empezar.`, 'BIENVENIDO', true);
+            }
+        }
+
+        function getTimeGreeting() {
+            const h = new Date().getHours();
+            return h < 12 ? 'Buenos días' : (h < 19 ? 'Buenas tardes' : 'Buenas noches');
+        }
+
+        function enterGuestMode() {
+            appState.currentUserProfile = { email: 'invitado@ayudaclick.local', displayName: 'Estudiante Invitado' };
+            appState.roleInfo = { role: 'guest', isAuthorizedTeacher: false };
+            hideAtlasWelcomeGate();
+            switchTab('estudiante');
+            renderAll();
+            prefetchLevelItemsAudio(getLevelObj());
+            speak(`${getTimeGreeting()}. Elige una tarjeta para empezar.`, 'SALUDO', true);
+        }
+
+        function syncStudentProgressToCloud() {
+            recordHistory('Progreso guardado en la sesión local');
+            updateStatsAndPanels();
+            speak('Progreso guardado.', 'GUARDADO');
+        }
+
+        function handleVisibilityOrFocusChange() {
+            appState.lastVisibilityChangeAt = Date.now();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            try { sessionStorage.removeItem('atlas_gate_dismissed'); } catch (e) {}
+            renderAll();
+            prefetchLevelItemsAudio(getLevelObj(1));
+
+            document.addEventListener('visibilitychange', handleVisibilityOrFocusChange);
+            window.addEventListener('blur', handleVisibilityOrFocusChange);
+            window.addEventListener('focus', handleVisibilityOrFocusChange);
+            window.addEventListener('resize', () => {
+                if (appState.currentTab === 'estudiante') initTraceCanvas();
+            });
+        });
+    </script>
+</body>
+</html>
